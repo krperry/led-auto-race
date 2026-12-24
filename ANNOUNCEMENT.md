@@ -1,8 +1,7 @@
 # LED Auto Race 1.0: four lanes, four notes
 
 LED Auto Race is a new driving game in the style of the little LED handhelds
-of the late 1970s. It is a free Windows game for blind and sighted players
-alike.
+of the late 1970s. It is a free Windows game.
 
 The road has four lanes, and each has its own note. Every car honks with the
 note of its lane, and honks faster as you get near. A car in your own lane

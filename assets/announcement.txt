@@ -1,5 +1,5 @@
 Welcome to LED Auto Race! Four lanes, a fast car, and a road full of glowing
-traffic, for blind and sighted players alike. Listen to the traffic, change
-lanes, and push your speed without losing control.
+traffic. Listen to the traffic, change lanes, and push your speed without
+losing control.
 
 Buckle up. The race is on!

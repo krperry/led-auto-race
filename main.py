@@ -52,7 +52,7 @@ LANE_NAMES = [f"lane {n + 1}" for n in range(LANES)]
 
 class App(Shell):
     NAME = "LED Auto Race"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.0.1"                    # keep the same as pyproject.toml
     CHANNELS = {
         "danger": "Warning volume", "lane 0": "Traffic volume",
         "lane 1": "Traffic volume", "lane 2": "Traffic volume",
