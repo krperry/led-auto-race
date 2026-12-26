@@ -360,18 +360,18 @@ def test_curves_are_heard_and_shown(app):
     assert heard(app, "curve") and heard(app, "skid")
 
 
+ALL_GAMES = [*(name for names in main.App.GAMES.values()
+               for name in names), *main.App.PAGES[main.DRILLS]]
+
+
 def test_every_kind_of_race_starts_and_draws(app):
-    kinds = [*main.App.KINDS, *main.App.PAGES.get(main.DRILLS, [])]
-    for kind in kinds:
-        for line in ("Play" if kind in main.App.KINDS else kind,):
-            app.chosen[main.KIND] = (kind if line == "Play" else
-                                     main.ORIGINAL)
-            if line in app.actions():
-                app.leave_game()
-                app.actions()[line]()
-                assert app.page == "game", line
-                press(app, pygame.K_SPACE)
-                app.key(pygame.K_UP)
-                run_for(app, 12)
-                app.draw()
-                app.key_up(pygame.K_UP)
+    for line in ALL_GAMES:
+        if line in app.actions():
+            app.leave_game()
+            app.actions()[line]()
+            assert app.page == "game", line
+            press(app, pygame.K_SPACE)
+            app.key(pygame.K_UP)
+            run_for(app, 12)
+            app.draw()
+            app.key_up(pygame.K_UP)

@@ -14,14 +14,14 @@ other, and playing by ear is not an easier game.
 5. Stay in gear 1 at first. Then press Up Arrow for the next gear.
 6. If a car pushes you back, change lanes to get away from it.
 
-F1 tells you what to do at any time. The rest of this page is about the new
-kinds of game. Their practice is in Options, under Practice for the new kinds
-of game.
+F1 tells you what to do at any time. The rest of this page is about the
+extended games. Their practice is in Options, under Practice, when Game type
+is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
-1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
-   the four lanes until you know their notes.
+1. In the main menu, set Game type to extended. In Help, open Learn the
+   sounds. Play the four lanes until you know their notes.
 2. Open Hazards on the road. Press Space, hold Up Arrow for two seconds and
    let go. When a rattle growls, change lanes.
 3. Open One car. Catch up with it. When it growls, change lanes and pass it.

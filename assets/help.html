@@ -24,11 +24,12 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#options">Options</a></li>
-<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
-<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
-<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
-<li><a href="#the-new-kinds-of-races">The new kinds of races</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#options-of-the-original">Options of the original</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
+<li><a href="#rules-of-the-extended-games">Rules of the extended games</a></li>
+<li><a href="#the-extended-games">The extended games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Auto Race by ear</a></li>
@@ -36,7 +37,7 @@ li { margin: .4rem 0; }
 </nav>
 <p>Mattel's Auto Race of 1976, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a track made of lights. Both play the same game by the same rules.</p>
 <p>Drive four laps in 99 seconds or less, past the cars that come toward you. The higher the gear, the faster they come.</p>
-<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
+<p>Play starts the original. To play the newer games, set Game type in the main menu to extended.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-auto-race/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
@@ -63,21 +64,28 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Backspace</th><td>The last message again</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
-<h2 id="options">Options</h2>
-<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
-<li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original is the game of the handheld. Extended has the newer games.</li>
+<li><strong>Extended game</strong> chooses one of the newer games. This line is there only when Game type is extended.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="options-of-the-original">Options of the original</h2>
+<ul><li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
 <li><strong>Oncoming cars:</strong> 2 or 1</li>
 <li><strong>Laps:</strong> 4, 2 or 8</li></ul>
 <p>Only games with the original's own choices, which are named first, count for its high scores.</p>
 <p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
 <p>RESEARCH.md says how the original was studied and what is not known.</p>
-<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
-<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<p>Set Game type to extended, and choose one under Extended game. Their practice is in Options, under Practice.</p>
 <ol><li>Press the Space bar to start.</li>
 <li>Hold Up Arrow to go faster. When you let go, you keep your speed.</li>
 <li>When something is in your lane, change lanes with Left or Right Arrow, or brake with Down Arrow.</li>
 <li>Reach the checkpoints for more time, and the finish for points.</li></ol>
-<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Change lanes. Hold to go on.</td></tr>
 <tr><th scope="row">Up Arrow</th><td>Go faster</td></tr>
 <tr><th scope="row">Down Arrow</th><td>Brake</td></tr>
@@ -92,7 +100,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
+<h2 id="rules-of-the-extended-games">Rules of the extended games</h2>
 <ul><li>You see and hear 12 squares ahead. Lanes are numbered 1 to 4 from the left.</li>
 <li>Your top speed is 120 miles an hour. Other cars go 35 to 65. You never have to fear a car from behind.</li>
 <li>Hazards lie still, so you reach them sooner than cars. Dry or wet, they do not move.</li>
@@ -107,7 +115,7 @@ li { margin: .4rem 0; }
 <ul><li><strong>Curves:</strong> a sign comes 12 squares before. In a curve, a car above 75 miles an hour slides one lane to the outside every 1.3 seconds. In the outermost lane the rough edge slows it down instead. No new cars or hazards come in a curve.</li>
 <li><strong>Wet road:</strong> you brake a little more than half as well, and change lanes more slowly.</li>
 <li><strong>Gears:</strong> low gear is strong but ends at 65. High gear is weak below 45. You start in low gear, and again after a crash.</li></ul>
-<h2 id="the-new-kinds-of-races">The new kinds of races</h2>
+<h2 id="the-extended-games">The extended games</h2>
 <ul><li><strong>Checkpoint race:</strong> five checkpoints, standard. The fifth is the finish.</li>
 <li><strong>Easy race:</strong> the same with little traffic and much time.</li>
 <li><strong>Endless run:</strong> there is no finish. Each checkpoint gives 2 seconds less than the one before, down to 22.</li>
@@ -136,9 +144,9 @@ li { margin: .4rem 0; }
 <li>If you hear quick high beeps, it is right before you. Change at once.</li>
 <li>Stay in gear 1 at first. Then press Up Arrow for the next gear.</li>
 <li>If a car pushes you back, change lanes to get away from it.</li></ol>
-<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
-<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
-<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the four lanes until you know their notes.</li>
+<p>F1 tells you what to do at any time. The rest of this page is about the extended games. Their practice is in Options, under Practice, when Game type is extended.</p>
+<h3 id="the-first-ten-minutes-with-the-extended-games">The first ten minutes with the extended games</h3>
+<ol><li>In the main menu, set Game type to extended. In Help, open Learn the sounds. Play the four lanes until you know their notes.</li>
 <li>Open Hazards on the road. Press Space, hold Up Arrow for two seconds and let go. When a rattle growls, change lanes.</li>
 <li>Open One car. Catch up with it. When it growls, change lanes and pass it.</li>
 <li>Open Traffic, and hold Up Arrow a little longer each time.</li>

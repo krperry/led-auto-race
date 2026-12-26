@@ -5,8 +5,10 @@ import handheld
 import shell
 from game import (CAR, CRASH, CURVE_SPEED, HAZARD, LANES, LEVELS, LIVE, OVER,
                   READY, Game, Rules)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, choices)
+from original import (SPEED_OPTION, OriginalFirst, lessons, newer,
+                      or_original)
 from picture import Road
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -55,7 +57,7 @@ LANE_NAMES = [f"lane {n + 1}" for n in range(LANES)]
 
 class App(OriginalFirst, Shell):
     NAME = "LED Auto Race"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "motor": "Engine volume",
         "steer": "Steering volume",
@@ -73,15 +75,17 @@ class App(OriginalFirst, Shell):
                     "Passing volume", "Curve volume", "Engine volume",
                     "Clock volume", "Score volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, checkpoint race": "Checkpoint race",
-             "new, easy": "Easy race",
-             "new, endless run": "Endless run",
-             "new, advanced": "Advanced race",
-             "new, custom": "Start the custom race"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Checkpoint race", "Easy race", "Endless run",
+                   "Advanced race", "Custom race")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*SPEED_OPTION, *handheld.OPTIONS],
+        EXTENDED: ["Difficulty", "Length", "Curves", "Wet road", "Gears",
+                   DRILLS]}
     AGAIN = ("Start this race again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **choices(GAMES), **SPEED_OPTION,
         **handheld.OPTIONS,
         "Difficulty": (tuple(LEVELS), "standard"),
         "Length": (("3 checkpoints", "5 checkpoints", "10 checkpoints",
@@ -98,20 +102,16 @@ class App(OriginalFirst, Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Difficulty", "Length", "Curves", "Wet road", "Gears"],
         DRILLS: [
             "Hazards on the road", "One car", "Traffic", "Braking",
             "Practice guide"],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this race again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
                   "Electronics Auto Race of 1976, made again from its "
@@ -153,7 +153,7 @@ class App(OriginalFirst, Shell):
             "Advanced race": lambda: self.start(
                 Rules(curves=True, wet=True),
                 "Advanced race. The road is wet. ", "advanced"),
-            "Start the custom race": lambda: self.start(Rules(
+            "Custom race": lambda: self.start(Rules(
                 c["Difficulty"], int(length) if length.isdigit() else 0,
                 c["Curves"] == "on", c["Wet road"] == "on",
                 c["Gears"] != "automatic"), "Custom race. "),

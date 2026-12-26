@@ -37,8 +37,8 @@ HELP = [
     "for the other cars, and G for everything.",
     "Under 30 seconds you are a world champion. Under 45 is professional, "
     "and 75 or more means: leave the car in the garage!",
-    "Options changes the speed, the number of cars and the laps. Kind of "
-    "game has the newer races, with four lanes and checkpoints. "
+    "Options changes the speed, the number of cars and the laps. Game "
+    "type has the newer races, with four lanes and checkpoints. "
     f"{INDICATORS}, in Settings, turns the added sounds and speech off.",
 ]
 LAPS = f"{LAP.capitalize()}s"
