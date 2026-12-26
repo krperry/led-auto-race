@@ -175,6 +175,19 @@ The question keys never change the game.
 - **Practice:** hazards, one car, traffic, and braking before a barrier. There
   is no clock.
 
+## Options of the extended games
+
+The Custom race uses these. The other races have settings of their own.
+
+- **Difficulty:** easy; standard; challenging. At first standard.
+- **Length:** 3 checkpoints; 5 checkpoints; 10 checkpoints; until the time is
+  up. At first 5 checkpoints.
+- **Curves:** off at first
+- **Wet road:** off at first
+- **Gears:** automatic; low and high, with G. At first automatic.
+- **Practice:** Hazards on the road; One car; Traffic; Braking; Practice
+  guide.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Auto Race`.
