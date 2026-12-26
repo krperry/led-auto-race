@@ -361,12 +361,14 @@ def test_curves_are_heard_and_shown(app):
 
 
 def test_every_kind_of_race_starts_and_draws(app):
-    for page in ("Main menu", "Custom race", "Practice"):
-        for line in main.App.PAGES[page]:
+    kinds = [*main.App.KINDS, *main.App.PAGES.get(main.DRILLS, [])]
+    for kind in kinds:
+        for line in ("Play" if kind in main.App.KINDS else kind,):
+            app.chosen[main.KIND] = (kind if line == "Play" else
+                                     main.ORIGINAL)
             if line in app.actions():
                 app.leave_game()
-                app.page, app.choice = page, main.App.PAGES[page].index(line)
-                app.key(pygame.K_RETURN)
+                app.actions()[line]()
                 assert app.page == "game", line
                 press(app, pygame.K_SPACE)
                 app.key(pygame.K_UP)

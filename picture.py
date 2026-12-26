@@ -1,6 +1,7 @@
 """Draws the road, the cars and the counters."""
 import pygame
 
+import classic
 from game import (CAR, CRASH, CURVE_SPEED, LANES, SIGHT, TOP, Game)
 from panel import BLACK, RED, WHITE, YELLOW, Panel
 
@@ -82,6 +83,34 @@ class Road(Panel):
         for i, (name, value) in enumerate(lines):
             self.text(surface, name, (1030, 180 + 84 * i), 18)
             self.text(surface, value, (1030, 212 + 84 * i), 32)
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """Three lanes of seven lights, and two digits."""
+        def place(lane, row):
+            return 600 + (lane - 1) * 110, 640 - row * 68
+
+        self.window(surface, (600, 24), "SECONDS", f"{game.seconds:2d}", 28)
+        for x in (435, 545, 655, 765):
+            edge = x in (435, 765)
+            pygame.draw.line(surface, WHITE if edge else (110, 110, 110),
+                             (x, 190), (x, 680), 4 if edge else 2)
+        pygame.draw.line(surface, WHITE, (435, 190), (765, 190), 8)
+        for lane in range(classic.LANES):
+            for row in range(classic.ROWS):
+                self.light(surface, place(lane, row), "off")
+        for one in game.others:
+            self.light(surface, place(one["lane"], one["row"]), "square",
+                       ORANGE, 16)
+        self.light(surface, place(game.lane, game.row),
+                   "open diamond" if game.pusher else "up", RED, 24)
+        self.bar(surface, (190, 260, 60, 340), game.gear, classic.GEARS, (),
+                 "GEAR")
+        for y, name, value in ((300, "LAPS DONE", f"{game.lap} of "
+                                f"{game.rules.laps}"),
+                               (420, "CRASHES", str(game.hits))):
+            self.text(surface, name, (980, y), 20)
+            self.text(surface, value, (980, y + 36), 34)
 
 
 def draw_icon(big: pygame.Surface) -> None:

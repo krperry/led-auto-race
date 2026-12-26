@@ -1,9 +1,12 @@
 """LED Auto Race, for blind and sighted players. Run: uv run main.py"""
 import pygame
 
+import handheld
 import shell
 from game import (CAR, CRASH, CURVE_SPEED, HAZARD, LANES, LEVELS, LIVE, OVER,
                   READY, Game, Rules)
+from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
+                      OriginalFirst, lessons, newer, or_original)
 from picture import Road
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -50,20 +53,36 @@ GUIDE = [
 LANE_NAMES = [f"lane {n + 1}" for n in range(LANES)]
 
 
-class App(Shell):
+class App(OriginalFirst, Shell):
     NAME = "LED Auto Race"
-    VERSION = "1.0.1"                    # keep the same as pyproject.toml
+    VERSION = "1.1.0"                    # keep the same as pyproject.toml
     CHANNELS = {
+        "motor": "Engine volume",
+        "steer": "Steering volume",
+        "steer row": "Steering volume",
+        "other 0": "Traffic volume",
+        "other 1": "Traffic volume",
         "danger": "Warning volume", "lane 0": "Traffic volume",
         "lane 1": "Traffic volume", "lane 2": "Traffic volume",
         "lane 3": "Traffic volume", "car": "Steering volume",
         "passed": "Passing volume", "road": "Curve volume",
         "engine": "Engine volume", "clock": "Clock volume",
         "arcade": "Score volume"}
+    ALWAYS = ("arcade", "motor",)       # what the original sounds like
     VOLUME_LINES = ("Warning volume", "Traffic volume", "Steering volume",
                     "Passing volume", "Curve volume", "Engine volume",
                     "Clock volume", "Score volume")
+    HANDHELD = handheld.Handheld
+    KINDS = {ORIGINAL: "",
+             "new, checkpoint race": "Checkpoint race",
+             "new, easy": "Easy race",
+             "new, endless run": "Endless run",
+             "new, advanced": "Advanced race",
+             "new, custom": "Start the custom race"}
+    AGAIN = ("Start this race again",)
     OPTIONS = {
+        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **handheld.OPTIONS,
         "Difficulty": (tuple(LEVELS), "standard"),
         "Length": (("3 checkpoints", "5 checkpoints", "10 checkpoints",
                     "until the time is up"), "5 checkpoints"),
@@ -79,23 +98,28 @@ class App(Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Checkpoint race", "Easy race", "Endless run",
-                      "Advanced race", "Custom race", "Practice",
-                      "High scores", "Settings", "Help"],
-        "Custom race": ["Start the custom race", "Difficulty", "Length",
-                        "Curves", "Wet road", "Gears"],
-        "Practice": ["Hazards on the road", "One car", "Traffic", "Braking",
-                     LEARN, QUIZ, "Practice guide"],
-        "Help": [LEARN, "How to play", "Full help page", "About"],
+        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
+        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
+        MORE: [
+            "Difficulty", "Length", "Curves", "Wet road", "Gears"],
+        DRILLS: [
+            "Hazards on the road", "One car", "Traffic", "Braking",
+            "Practice guide"],
+        "Help": [
+            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this race again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": HELP, "Practice guide": GUIDE,
-        "About": [f"{NAME}, version {VERSION}. A new game in the style of "
-                  "the LED handhelds of the late 1970s. It is not a copy of "
-                  "any of them, and is not connected with their makers. The "
+        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "Practice guide": GUIDE,
+        "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
+                  "Electronics Auto Race of 1976, made again from its "
+                  "manual and a video, and has newer races too. It is "
+                  "fan-made and is not connected with its makers. The "
                   "source code is at github.com/krperry/led-auto-race."]}
-    RECORDS = {"race": "Checkpoint race: {} points",
+    RECORDS = {**handheld.RECORDS,
+               "race": "Checkpoint race: {} points",
                "easy": "Easy race: {} points",
                "endless": "Endless run: {} points",
                "advanced": "Advanced race: {} points"}
@@ -113,7 +137,7 @@ class App(Shell):
         super().__init__(panel=Road, **more)
 
     # ---- starting --------------------------------------------------------
-    def actions(self):
+    def newer_actions(self):
         c = self.chosen
         length = c["Length"].split()[0]
 
@@ -140,6 +164,7 @@ class App(Shell):
             "Braking": practice("braking", "Braking. "),
             "Start this race again": lambda: self.start(*self.restart)}
 
+    @newer
     def start(self, rules, words="", record="", seed=None):
         self.restart = (rules, words, record)
         self.record, self.held, self.motor = record, [], None
@@ -148,11 +173,12 @@ class App(Shell):
         self.begin(f"{words}You are in lane 2. Press Space to start, and "
                    "hold Up Arrow.")
 
-    def try_out(self):
+    def try_newer(self):
         self.start(Rules(), seed=1)
         self.game.begin()
 
     # ---- keys ------------------------------------------------------------
+    @or_original
     def game_key(self, key):
         g = self.game
         ask = {pygame.K_s: self.score_text, pygame.K_l: self.lane_text,
@@ -179,6 +205,7 @@ class App(Shell):
                 self.say("The gears are automatic.")
         self.show_events()
 
+    @or_original
     def game_key_up(self, key):
         if key in self.held:
             self.held.remove(key)
@@ -196,6 +223,7 @@ class App(Shell):
         elif self.held[-1] in sides:
             self.game.steer(way)
 
+    @or_original
     def let_go(self):
         self.held, self.motor = [], None
         if self.game:
@@ -204,9 +232,11 @@ class App(Shell):
             self.game.tapped = 0
 
     # ---- time ------------------------------------------------------------
+    @or_original
     def busy(self):
         return self.game is not None and self.game.state in (LIVE, CRASH)
 
+    @or_original
     def advance(self, seconds):
         self.game.update(seconds)
         self.show_events()
@@ -256,6 +286,7 @@ class App(Shell):
                   side=0 if self.mono else lane - 1.5, reach=1.5)
 
     # ---- what happened ---------------------------------------------------
+    @or_original
     def show_events(self):
         for kind, *details in self.game.take_events() if self.game else ():
             getattr(self, "on_" + kind.replace(" ", "_"))(*details)
@@ -398,13 +429,16 @@ class App(Shell):
                 f"{g.tally.crashes}. {g.miles:.1f} miles. Top speed "
                 f"{int(g.tally.top)}.")
 
+    @or_original
     def go_on_text(self):
         return ("Press Enter for the menu." if self.game.state == OVER
                 else "Press Space to start, and hold Up Arrow.")
 
+    @or_original
     def score_line(self):
         return f"{self.score_text()}   {self.lane_text()}"
 
+    @or_original
     def prompt(self):
         g = self.game
         if g.state in (OVER, READY):
@@ -417,6 +451,7 @@ class App(Shell):
             return "Too fast for the curve!"
         return "Hold Up Arrow" if g.speed < 20 else ""
 
+    @or_original
     def what_to_do(self):
         g = self.game
         if g.state == OVER:
@@ -431,6 +466,7 @@ class App(Shell):
                 "Down Arrow.")
 
     # ---- the sound lessons -----------------------------------------------
+    @lessons
     def learn_items(self):
         """Every sound: its name, channel, maker, details and side."""
         def side(lane):
@@ -480,6 +516,7 @@ class App(Shell):
         return items
 
     # ---- picture ---------------------------------------------------------
+    @or_original
     def board_view(self):
         g = self.game
         return (g.state, g.lane, int(g.speed), g.gear, g.points,
@@ -487,6 +524,7 @@ class App(Shell):
                 int(g.clock + 0.99), round(g.miles, 1), g.danger, g.curve,
                 g.curve_ahead, g.tally.checkpoints, g.tally.passed)
 
+    @or_original
     def draw_board(self, surface):
         self.panel.draw(surface, self.game)
 

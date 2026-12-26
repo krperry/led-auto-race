@@ -24,27 +24,60 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#keys">Keys</a></li>
-<li><a href="#rules">Rules</a></li>
-<li><a href="#kinds-of-races">Kinds of races</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
+<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
+<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
+<li><a href="#the-new-kinds-of-races">The new kinds of races</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Auto Race by ear</a></li>
 </ul>
 </nav>
-<p>A fast drive on a road with four lanes, in the style of the LED handhelds of the late 1970s. Pass the traffic, miss the hazards, and reach each checkpoint before the time runs out. You can play it entirely by ear. Sighted players get a road made of lights. Both play the same game by the same rules.</p>
+<p>Mattel's Auto Race of 1976, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a track made of lights. Both play the same game by the same rules.</p>
+<p>Drive four laps in 99 seconds or less, past the cars that come toward you. The higher the gear, the faster they come.</p>
+<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-auto-race/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
 <pre><code>uv run main.py</code></pre>
 <p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
-<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
 <h2 id="how-to-play">How to play</h2>
+<p>The track has 3 lanes and 7 rows. You start at the bottom and drive up by yourself. The other cars start at the top and come down, one or two at a time.</p>
+<p>Press Space to start in gear 1. Up Arrow shifts to a higher gear, and Down Arrow to a lower one. There are 4 gears. In a higher gear you drive faster, and the other cars come faster too.</p>
+<p>Left and Right Arrow change lanes. Each lane has its own note: low on the left, high on the right. You hear your new lane.</p>
+<p>Each car that comes has the note of its lane, once for each row. It gets louder as it comes near. In your own lane it growls. Quick high beeps mean that it is right before you. Change lanes!</p>
+<p>If you crash, the other car pushes you back toward the start, with a beep for each row. Change lanes quickly to get away from it.</p>
+<p>A soft rising note tells how far you have come. Three bells mean that a lap is done. Then you start at the bottom again.</p>
+<p>To ask: S for the laps and the time, L for your lane, row and gear, D for the other cars, and G for everything.</p>
+<p>Under 30 seconds you are a world champion. Under 45 is professional, and 75 or more means: leave the car in the garage!</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Space bar</th><td>Start</td></tr>
+<tr><th scope="row">Left and Right Arrow</th><td>Change lanes</td></tr>
+<tr><th scope="row">Up Arrow</th><td>Faster</td></tr>
+<tr><th scope="row">Down Arrow</th><td>Slower</td></tr>
+<tr><th scope="row">S</th><td>The time and how far you are</td></tr>
+<tr><th scope="row">L</th><td>Your lane, row and speed</td></tr>
+<tr><th scope="row">D</th><td>The other cars</td></tr>
+<tr><th scope="row">G</th><td>Everything about the game</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<h2 id="options">Options</h2>
+<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
+<li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
+<li><strong>Oncoming cars:</strong> 2 or 1</li>
+<li><strong>Laps:</strong> 4, 2 or 8</li></ul>
+<p>Only games with the original's own choices, which are named first, count for its high scores.</p>
+<p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
+<p>RESEARCH.md says how the original was studied and what is not known.</p>
+<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
+<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
 <ol><li>Press the Space bar to start.</li>
 <li>Hold Up Arrow to go faster. When you let go, you keep your speed.</li>
 <li>When something is in your lane, change lanes with Left or Right Arrow, or brake with Down Arrow.</li>
 <li>Reach the checkpoints for more time, and the finish for points.</li></ol>
-<h2 id="keys">Keys</h2>
+<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Left and Right Arrow</th><td>Change lanes. Hold to go on.</td></tr>
 <tr><th scope="row">Up Arrow</th><td>Go faster</td></tr>
 <tr><th scope="row">Down Arrow</th><td>Brake</td></tr>
@@ -59,7 +92,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules">Rules</h2>
+<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
 <ul><li>You see and hear 12 squares ahead. Lanes are numbered 1 to 4 from the left.</li>
 <li>Your top speed is 120 miles an hour. Other cars go 35 to 65. You never have to fear a car from behind.</li>
 <li>Hazards lie still, so you reach them sooner than cars. Dry or wet, they do not move.</li>
@@ -74,7 +107,7 @@ li { margin: .4rem 0; }
 <ul><li><strong>Curves:</strong> a sign comes 12 squares before. In a curve, a car above 75 miles an hour slides one lane to the outside every 1.3 seconds. In the outermost lane the rough edge slows it down instead. No new cars or hazards come in a curve.</li>
 <li><strong>Wet road:</strong> you brake a little more than half as well, and change lanes more slowly.</li>
 <li><strong>Gears:</strong> low gear is strong but ends at 65. High gear is weak below 45. You start in low gear, and again after a crash.</li></ul>
-<h2 id="kinds-of-races">Kinds of races</h2>
+<h2 id="the-new-kinds-of-races">The new kinds of races</h2>
 <ul><li><strong>Checkpoint race:</strong> five checkpoints, standard. The fifth is the finish.</li>
 <li><strong>Easy race:</strong> the same with little traffic and much time.</li>
 <li><strong>Endless run:</strong> there is no finish. Each checkpoint gives 2 seconds less than the one before, down to 22.</li>
@@ -96,8 +129,16 @@ li { margin: .4rem 0; }
 <p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
 <h2 id="by-ear">Playing LED Auto Race by ear</h2>
 <p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
-<h3 id="the-first-ten-minutes">The first ten minutes</h3>
-<ol><li>In the main menu, open Practice, then Learn the sounds. Play the four lanes until you know their notes.</li>
+<h3 id="the-original-game-by-ear">The original game by ear</h3>
+<ol><li>In Options, set Speed to half speed. Choose Play, and press the Space bar.</li>
+<li>Press Left and Right Arrow. Each lane has a note: low, middle and high.</li>
+<li>A car has the note of its lane, once for each row, and gets louder. If it growls, it is in your lane. Change lanes.</li>
+<li>If you hear quick high beeps, it is right before you. Change at once.</li>
+<li>Stay in gear 1 at first. Then press Up Arrow for the next gear.</li>
+<li>If a car pushes you back, change lanes to get away from it.</li></ol>
+<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
+<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
+<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the four lanes until you know their notes.</li>
 <li>Open Hazards on the road. Press Space, hold Up Arrow for two seconds and let go. When a rattle growls, change lanes.</li>
 <li>Open One car. Catch up with it. When it growls, change lanes and pass it.</li>
 <li>Open Traffic, and hold Up Arrow a little longer each time.</li>
@@ -151,7 +192,7 @@ li { margin: .4rem 0; }
 <li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
 <li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
 <h3 id="what-has-not-been-tested">What has not been tested</h3>
-<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-auto-race/issues">the project's issues page</a>.</p>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.1.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-auto-race/issues">the project's issues page</a>.</p>
 </main>
 </body>
 </html>

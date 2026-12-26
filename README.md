@@ -1,9 +1,14 @@
 # LED Auto Race
 
-A fast drive on a road with four lanes, in the style of the LED handhelds of
-the late 1970s. Pass the traffic, miss the hazards, and reach each checkpoint
-before the time runs out. You can play it entirely by ear. Sighted players get
-a road made of lights. Both play the same game by the same rules.
+Mattel's Auto Race of 1976, made again for blind and sighted players. You can
+play it entirely by ear. Sighted players get a track made of lights. Both play
+the same game by the same rules.
+
+Drive four laps in 99 seconds or less, past the cars that come toward you. The
+higher the gear, the faster they come.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -20,10 +25,72 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+The track has 3 lanes and 7 rows. You start at the bottom and drive up by
+yourself. The other cars start at the top and come down, one or two at a time.
+
+Press Space to start in gear 1. Up Arrow shifts to a higher gear, and Down
+Arrow to a lower one. There are 4 gears. In a higher gear you drive faster,
+and the other cars come faster too.
+
+Left and Right Arrow change lanes. Each lane has its own note: low on the
+left, high on the right. You hear your new lane.
+
+Each car that comes has the note of its lane, once for each row. It gets
+louder as it comes near. In your own lane it growls. Quick high beeps mean
+that it is right before you. Change lanes!
+
+If you crash, the other car pushes you back toward the start, with a beep for
+each row. Change lanes quickly to get away from it.
+
+A soft rising note tells how far you have come. Three bells mean that a lap is
+done. Then you start at the bottom again.
+
+To ask: S for the laps and the time, L for your lane, row and gear, D for the
+other cars, and G for everything.
+
+Under 30 seconds you are a world champion. Under 45 is professional, and 75 or
+more means: leave the car in the garage!
+
+| Key | What it does |
+|---|---|
+| Space bar | Start |
+| Left and Right Arrow | Change lanes |
+| Up Arrow | Faster |
+| Down Arrow | Slower |
+| S | The time and how far you are |
+| L | Your lane, row and speed |
+| D | The other cars |
+| G | Everything about the game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Speed:** regular, half speed, 50 percent faster or super fast
+- **Oncoming cars:** 2 or 1
+- **Laps:** 4, 2 or 8
+
+Only games with the original's own choices, which are named first, count for
+its high scores.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and only the sounds of the handheld
+are left.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Press the Space bar to start.
 2. Hold Up Arrow to go faster. When you let go, you keep your speed.
@@ -31,7 +98,7 @@ New to the game? Open Practice, then Learn the sounds.
    brake with Down Arrow.
 4. Reach the checkpoints for more time, and the finish for points.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -51,7 +118,7 @@ New to the game? Open Practice, then Learn the sounds.
 
 The question keys never change the game.
 
-## Rules
+## Rules of the new kinds
 
 - You see and hear 12 squares ahead. Lanes are numbered 1 to 4 from the left.
 - Your top speed is 120 miles an hour. Other cars go 35 to 65. You never have
@@ -84,7 +151,7 @@ The question keys never change the game.
 - **Gears:** low gear is strong but ends at 65. High gear is weak below 45.
   You start in low gear, and again after a crash.
 
-## Kinds of races
+## The new kinds of races
 
 - **Checkpoint race:** five checkpoints, standard. The fifth is the finish.
 - **Easy race:** the same with little traffic and much time.
@@ -162,7 +229,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -187,6 +257,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.
