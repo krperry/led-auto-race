@@ -35,10 +35,10 @@ HELP = [
     "slides warn you: up for a curve to the right, down for one to the left. "
     f"Above {int(CURVE_SPEED)} miles an hour you slide to the outside.",
     "To ask: T for the traffic in each lane, S for the score, time and "
-    "distance, L for your lane, V for your speed, and K for numbers. G "
+    "distance, W for your lane, V for your speed, and K for numbers. G "
     "changes the gear, if you turned gears on.",
-    "Backspace says the last message again. Escape stops the game. F1 tells "
-    "you what to do now.",
+    "Backspace or Grave, the key above Tab, says the last message again. "
+    "Escape stops the game. F1 tells you what to do now.",
 ]
 GUIDE = [
     "Start with Learn the sounds. Know the notes of the four lanes before "
@@ -57,7 +57,7 @@ LANE_NAMES = [f"lane {n + 1}" for n in range(LANES)]
 
 class App(OriginalFirst, Shell):
     NAME = "LED Auto Race"
-    VERSION = "1.5.0"                    # keep the same as pyproject.toml
+    VERSION = "1.6.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "motor": "Engine volume",
         "steer": "Steering volume",
@@ -181,7 +181,8 @@ class App(OriginalFirst, Shell):
     @or_original
     def game_key(self, key):
         g = self.game
-        ask = {pygame.K_s: self.score_text, pygame.K_l: self.lane_text,
+        ask = {pygame.K_s: self.score_text, pygame.K_w: self.lane_text,
+               pygame.K_l: self.lane_text,
                pygame.K_v: self.speed_text, pygame.K_t: self.traffic_text,
                pygame.K_k: self.numbers_text}
         if key in ask:

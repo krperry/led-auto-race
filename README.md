@@ -50,7 +50,7 @@ each row. Change lanes quickly to get away from it.
 A soft rising note tells how far you have come. Three bells mean that a lap is
 done. Then you start at the bottom again.
 
-To ask: S for the laps and the time, L for your lane, row and gear, D for the
+To ask: S for the laps and the time, W for your lane, row and gear, D for the
 other cars, and G for everything.
 
 Under 30 seconds you are a world champion. Under 45 is professional, and 75 or
@@ -63,10 +63,10 @@ more means: leave the car in the garage!
 | Up Arrow | Faster |
 | Down Arrow | Slower |
 | S | The time and how far you are |
-| L | Your lane, row and speed |
+| W | Your lane, row and speed |
 | D | The other cars |
 | G | Everything about the game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -122,10 +122,10 @@ is in Options, under Practice.
 | G | Change between low and high gear, if gears are on |
 | T | Traffic: the nearest car or hazard in each lane |
 | S | Score, time, and the distance to the next checkpoint |
-| L | Your lane |
+| W | Your lane |
 | V | Your speed |
 | K | Numbers of this race |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 

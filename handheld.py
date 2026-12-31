@@ -33,7 +33,7 @@ HELP = [
     "beep for each row. Change lanes quickly to get away from it.",
     "A soft rising note tells how far you have come. Three bells mean that a "
     "lap is done. Then you start at the bottom again.",
-    "To ask: S for the laps and the time, L for your lane, row and gear, D "
+    "To ask: S for the laps and the time, W for your lane, row and gear, D "
     "for the other cars, and G for everything.",
     "Under 30 seconds you are a world champion. Under 45 is professional, "
     "and 75 or more means: leave the car in the garage!",
@@ -61,7 +61,8 @@ class Handheld(Base):
 
     # ---- keys ------------------------------------------------------------
     def questions(self) -> dict:
-        return {pygame.K_s: self.score_text, pygame.K_l: self.place_text,
+        return {pygame.K_s: self.score_text, pygame.K_w: self.place_text,
+                pygame.K_l: self.place_text,
                 pygame.K_d: self.others_text, pygame.K_g: lambda: " ".join((
                     self.score_text(), self.place_text(),
                     self.others_text()))}

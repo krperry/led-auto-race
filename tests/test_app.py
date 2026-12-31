@@ -108,6 +108,7 @@ def test_asking_never_changes_the_game(app):
     for key, words in (
             (pygame.K_s, "40 points. 1 minute 1 second left. Checkpoint 1 "
                          "of 5 in 1.5 miles."),
+            (pygame.K_w, "Lane 2."),
             (pygame.K_l, "Lane 2."), (pygame.K_v, "70 miles an hour."),
             (pygame.K_t, "Lane 1: a car in 5. Lane 2, yours: a hazard in 9. "
                          "Lane 3: clear. Lane 4: a car right beside you."),

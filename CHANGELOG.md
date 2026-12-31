@@ -3,6 +3,15 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.6.0, 31 December 2026
+
+- Grave, the key above Tab, says the last message again. Backspace still does
+  it too.
+- Some keys moved, so that your left hand reaches them while your right hand
+  is on the arrow keys.
+- W tells where you are, in place of L.
+- The old keys still work.
+
 ## 1.5.0, 31 December 2026
 
 - **Game controllers are now off until you turn them on.** If you play with a
